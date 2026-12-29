@@ -9,7 +9,7 @@ export function DiffView({ original, revised }: { original: string; revised: str
   return (
     <div className="grid gap-4 lg:grid-cols-2">
       <div className="rounded-xl border border-red-100 bg-red-50/40 p-4">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-red-700">Original AI response</p>
+        <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-red-700">Original generated response</p>
         <div className="whitespace-pre-wrap text-sm leading-7 text-slate-700">
           {tokenize(original).map((token, index) => {
             const changed = token.trim() && !revisedTokens.has(token.toLowerCase());

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, Bot, Copy, LoaderCircle } from 'lucide-react';
+import { ArrowRight, Copy, FileOutput, LoaderCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { api } from '../lib/api';
 import type { AIResponse } from '../types';
@@ -39,7 +39,7 @@ export function GeneratePage() {
               id="prompt"
               value={prompt}
               onChange={(event) => setPrompt(event.target.value)}
-              placeholder="e.g. Explain how human feedback improves AI response quality…"
+              placeholder="e.g. Explain how human feedback improves generated response quality…"
               className="input mt-2 min-h-56 resize-y"
               minLength={3}
               maxLength={20000}
@@ -50,7 +50,7 @@ export function GeneratePage() {
               <span className="text-xs text-muted">{prompt.length.toLocaleString()} / 20,000</span>
             </div>
             <Button type="submit" disabled={loading || !prompt.trim()} className="mt-5 w-full">
-              {loading ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Bot className="h-4 w-4" />}
+              {loading ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <FileOutput className="h-4 w-4" />}
               {loading ? 'Generating…' : 'Generate response'}
             </Button>
           </form>
@@ -60,7 +60,7 @@ export function GeneratePage() {
           {!response ? (
             <div className="grid h-full place-items-center text-center">
               <div>
-                <span className="mx-auto grid h-12 w-12 place-items-center rounded-xl bg-slate-100 text-slate-500"><Bot /></span>
+                <span className="mx-auto grid h-12 w-12 place-items-center rounded-xl bg-slate-100 text-slate-500"><FileOutput /></span>
                 <h2 className="mt-4 font-semibold">Your response will appear here</h2>
                 <p className="mt-1 max-w-sm text-sm text-muted">Every generated response is saved automatically and becomes available for human evaluation.</p>
               </div>
@@ -68,7 +68,7 @@ export function GeneratePage() {
           ) : (
             <div>
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
-                <div className="flex items-center gap-2 text-sm"><span className="grid h-8 w-8 place-items-center rounded-lg bg-brand-50 text-brand-600"><Bot className="h-4 w-4" /></span><span className="font-medium">{response.model}</span></div>
+                <div className="flex items-center gap-2 text-sm"><span className="grid h-8 w-8 place-items-center rounded-lg bg-brand-50 text-brand-600"><FileOutput className="h-4 w-4" /></span><span className="font-medium">{response.model}</span></div>
                 <span className="text-xs text-muted">{formatDate(response.createdAt, true)}</span>
               </div>
               <div className="prose-content mt-5 whitespace-pre-wrap">{response.generatedContent}</div>

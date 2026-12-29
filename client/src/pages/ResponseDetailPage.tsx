@@ -59,7 +59,7 @@ export function ResponseDetailPage() {
   return (
     <>
       <Link to="/history" className="mb-4 inline-flex items-center gap-1 text-sm font-medium text-muted hover:text-ink"><ArrowLeft className="h-4 w-4" />Back to history</Link>
-      <PageHeader title="Review AI response" description="Assess the original output, add feedback, and optionally preserve a corrected revision." action={<RatingBadge rating={latestEvaluation?.rating} />} />
+      <PageHeader title="Review generated response" description="Assess the original output, add feedback, and optionally preserve a corrected revision." action={<RatingBadge rating={latestEvaluation?.rating} />} />
       <div className="grid gap-5 xl:grid-cols-[1.2fr_.8fr]">
         <div className="space-y-5">
           <Card className="p-6">
@@ -69,7 +69,7 @@ export function ResponseDetailPage() {
             </div>
             <p className="mt-3 whitespace-pre-wrap rounded-lg bg-slate-50 p-4 text-sm leading-6">{data.prompt}</p>
             <div className="mt-6 flex items-center gap-2 border-b border-slate-100 pb-3">
-              <span className="grid h-7 w-7 place-items-center rounded-md bg-brand-50 text-xs font-semibold text-brand-700">AI</span>
+              <span className="grid h-7 w-7 place-items-center rounded-md bg-brand-50 text-xs font-semibold text-brand-700">OUT</span>
               <span className="text-sm font-medium">{data.model}</span>
               <span className="ml-auto text-xs text-muted">Original — immutable</span>
             </div>

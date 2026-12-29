@@ -13,7 +13,7 @@ export function DashboardPage() {
   if (!data) return null;
 
   const metrics = [
-    { label: 'AI responses', value: data.summary.totalResponses, icon: FileText, note: 'Total generated' },
+    { label: 'Generated responses', value: data.summary.totalResponses, icon: FileText, note: 'Total generated' },
     { label: 'Awaiting review', value: data.summary.pendingReview, icon: Clock3, note: 'Ready for human input' },
     { label: 'Approved', value: data.summary.approved, icon: CheckCircle2, note: `${data.summary.approvalRate}% approval rate` },
     { label: 'Corrections', value: data.summary.requiringCorrection, icon: PencilLine, note: `${data.summary.correctionRate}% correction rate` },

@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { BarChart3, Bot, History, LayoutDashboard, Menu, Plus, Sparkles, X } from 'lucide-react';
+import { BarChart3, FilePlus2, History, Layers3, LayoutDashboard, Menu, Plus, X } from 'lucide-react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
 
 const links = [
   { to: '/', label: 'Overview', icon: LayoutDashboard },
-  { to: '/generate', label: 'Generate', icon: Bot },
+  { to: '/generate', label: 'Generate', icon: FilePlus2 },
   { to: '/history', label: 'Response history', icon: History },
   { to: '/analytics', label: 'Analytics', icon: BarChart3 },
 ];
@@ -22,7 +22,7 @@ export function AppLayout() {
         <div className="flex h-16 items-center justify-between px-6">
           <Link to="/" className="flex items-center gap-2 font-semibold tracking-tight">
             <span className="grid h-8 w-8 place-items-center rounded-lg bg-brand-600 text-white">
-              <Sparkles className="h-4 w-4" />
+              <Layers3 className="h-4 w-4" />
             </span>
             HumanLoop
           </Link>
@@ -64,7 +64,7 @@ export function AppLayout() {
             <button className="rounded-lg border border-slate-200 p-2 lg:hidden" onClick={() => setOpen(true)}>
               <Menu className="h-4 w-4" />
             </button>
-            <span className="text-sm text-muted">AI evaluation platform</span>
+            <span className="text-sm text-muted">Response evaluation platform</span>
           </div>
           <Link to="/generate" className="btn btn-primary">
             <Plus className="h-4 w-4" />
