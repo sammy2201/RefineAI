@@ -31,8 +31,8 @@ export function GeneratePage() {
         title="Generate a response"
         description="Ask the model a question, then evaluate its output and preserve feedback for continuous improvement."
       />
-      <div className="grid gap-5 xl:grid-cols-[.85fr_1.15fr]">
-        <Card className="h-fit p-6">
+      <div className="grid gap-5 xl:grid-cols-[.8fr_1.2fr]">
+        <Card className="h-fit p-6 sm:p-7">
           <form onSubmit={submit}>
             <label htmlFor="prompt" className="text-sm font-medium">Question or instruction</label>
             <textarea
@@ -40,7 +40,7 @@ export function GeneratePage() {
               value={prompt}
               onChange={(event) => setPrompt(event.target.value)}
               placeholder="e.g. Explain how human feedback improves generated response quality…"
-              className="input mt-2 min-h-56 resize-y"
+              className="input mt-3 min-h-64 resize-y text-[15px] leading-7"
               minLength={3}
               maxLength={20000}
               required
@@ -56,11 +56,11 @@ export function GeneratePage() {
           </form>
           {error && <div className="mt-4"><ErrorState message={error} /></div>}
         </Card>
-        <Card className="min-h-[420px] p-6">
+        <Card className="min-h-[470px] p-6 sm:p-8">
           {!response ? (
             <div className="grid h-full place-items-center text-center">
               <div>
-                <span className="mx-auto grid h-12 w-12 place-items-center rounded-xl bg-slate-100 text-slate-500"><FileOutput /></span>
+                <span className="mx-auto grid h-11 w-11 place-items-center rounded-xl border border-[#e1e3dc] bg-[#f4f5f0] text-[#838980]"><FileOutput className="h-4 w-4" /></span>
                 <h2 className="mt-4 font-semibold">Your response will appear here</h2>
                 <p className="mt-1 max-w-sm text-sm text-muted">Every generated response is saved automatically and becomes available for human evaluation.</p>
               </div>

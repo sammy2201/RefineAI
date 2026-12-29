@@ -34,7 +34,7 @@ export function HistoryPage() {
     <>
       <PageHeader title="Response history" description="Search, filter, and revisit generated responses and their human evaluations." />
       <Card className="overflow-hidden">
-        <div className="grid gap-3 border-b border-slate-100 p-4 md:grid-cols-[1fr_180px_160px]">
+        <div className="grid gap-3 border-b border-[#e8e9e3] bg-[#fbfcf8] p-4 md:grid-cols-[1fr_180px_160px]">
           <label className="relative">
             <Search className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
             <input className="input pl-9" value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }} placeholder="Search prompts or responses…" />
@@ -57,9 +57,9 @@ export function HistoryPage() {
           <div className="p-5"><EmptyState title="No responses found" description="Try another search or generate a new response." /></div>
         ) : (
           <>
-            <div className="divide-y divide-slate-100">
+            <div className="divide-y divide-[#e9ebe4]">
               {data.items.map((item) => (
-                <Link key={item.id} to={`/responses/${item.id}`} className="block p-5 hover:bg-slate-50">
+                <Link key={item.id} to={`/responses/${item.id}`} className="block p-5 transition-colors hover:bg-[#f8f9f5]">
                   <div className="flex items-start gap-4">
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">

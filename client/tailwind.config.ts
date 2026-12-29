@@ -5,19 +5,19 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: '#17211b',
-        muted: '#65736b',
-        canvas: '#f4f6f3',
+        ink: '#242822',
+        muted: '#747970',
+        canvas: '#f7f7f3',
         brand: {
-          50: '#eef9f1',
-          100: '#d8f0df',
-          500: '#2f8f52',
-          600: '#247641',
-          700: '#1e5e36'
+          50: '#f0f4ec',
+          100: '#dde8d7',
+          500: '#718c63',
+          600: '#5f7954',
+          700: '#43563d'
         }
       },
       boxShadow: {
-        card: '0 1px 2px rgba(23,33,27,.04), 0 8px 24px rgba(23,33,27,.04)'
+        card: '0 1px 2px rgba(35,40,34,.025), 0 6px 20px rgba(35,40,34,.025)'
       }
     }
   },

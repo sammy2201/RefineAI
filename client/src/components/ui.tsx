@@ -35,11 +35,11 @@ export function PageHeader({
   action?: ReactNode;
 }) {
   return (
-    <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+    <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
       <div>
-        <p className="eyebrow">HumanLoop workspace</p>
-        <h1 className="mt-1 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{title}</h1>
-        <p className="mt-2 max-w-2xl text-sm text-muted">{description}</p>
+        <p className="eyebrow">HumanLoop</p>
+        <h1 className="mt-2 text-[28px] font-semibold tracking-[-.035em] text-ink sm:text-[34px]">{title}</h1>
+        <p className="mt-2 max-w-2xl text-[13px] leading-6 text-muted">{description}</p>
       </div>
       {action}
     </div>
@@ -57,7 +57,7 @@ export function LoadingState({ label = 'Loading workspace…' }: { label?: strin
 
 export function EmptyState({ title, description }: { title: string; description: string }) {
   return (
-    <div className="rounded-xl border border-dashed border-slate-300 px-5 py-16 text-center">
+    <div className="rounded-xl border border-dashed border-[#d6d9cf] bg-[#fafbf7] px-5 py-16 text-center">
       <p className="font-medium text-ink">{title}</p>
       <p className="mt-1 text-sm text-muted">{description}</p>
     </div>
@@ -81,18 +81,18 @@ export function ErrorState({ message, retry }: { message: string; retry?: () => 
 }
 
 const ratingStyles: Record<EvaluationRating, string> = {
-  CORRECT: 'bg-emerald-50 text-emerald-700 ring-emerald-200',
-  PARTIALLY_CORRECT: 'bg-blue-50 text-blue-700 ring-blue-200',
-  INCORRECT: 'bg-red-50 text-red-700 ring-red-200',
-  INCOMPLETE: 'bg-amber-50 text-amber-800 ring-amber-200',
-  MISLEADING: 'bg-orange-50 text-orange-800 ring-orange-200',
+  CORRECT: 'bg-[#edf4e9] text-[#557149] ring-[#d8e5d1]',
+  PARTIALLY_CORRECT: 'bg-[#edf1f2] text-[#607579] ring-[#d9e1e2]',
+  INCORRECT: 'bg-[#f7ece9] text-[#9a5b4e] ring-[#ead5cf]',
+  INCOMPLETE: 'bg-[#f6f0e2] text-[#8d7444] ring-[#e9ddc2]',
+  MISLEADING: 'bg-[#f5ede6] text-[#976a4d] ring-[#e7d8cb]',
 };
 
 export function RatingBadge({ rating }: { rating?: EvaluationRating }) {
   return (
     <span
       className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset ${
-        rating ? ratingStyles[rating] : 'bg-slate-50 text-slate-600 ring-slate-200'
+        rating ? ratingStyles[rating] : 'bg-[#f1f2ee] text-[#70756d] ring-[#e0e2dc]'
       }`}
     >
       {rating ? ratingLabel[rating] : 'Awaiting review'}

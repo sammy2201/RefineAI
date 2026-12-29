@@ -26,15 +26,15 @@ export function DashboardPage() {
         description="Monitor response quality, review throughput, and the impact of human corrections."
         action={<Link to="/generate" className="btn btn-primary">Generate response</Link>}
       />
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {metrics.map(({ label, value, icon: Icon, note }) => (
           <Card key={label} className="p-5">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-medium text-muted">{label}</span>
-              <span className="rounded-lg bg-brand-50 p-2 text-brand-600"><Icon className="h-4 w-4" /></span>
+              <span className="text-[12px] font-medium text-[#767c72]">{label}</span>
+              <Icon className="h-[17px] w-[17px] text-[#92988d]" strokeWidth={1.7} />
             </div>
-            <p className="mt-5 text-3xl font-semibold tracking-tight">{value}</p>
-            <p className="mt-1 text-xs text-muted">{note}</p>
+            <p className="mt-6 text-[30px] font-semibold tracking-[-.04em]">{value}</p>
+            <p className="mt-1.5 text-[11px] text-[#93988f]">{note}</p>
           </Card>
         ))}
       </div>
@@ -43,18 +43,18 @@ export function DashboardPage() {
         <DistributionChart data={data.categoryDistribution} />
       </div>
       <Card className="mt-4 overflow-hidden">
-        <div className="flex items-center justify-between border-b border-slate-100 p-5">
+        <div className="flex items-center justify-between border-b border-[#e8e9e3] p-5">
           <div>
-            <h2 className="font-semibold">Recent evaluation activity</h2>
-            <p className="text-xs text-muted">The latest human review decisions</p>
+            <h2 className="text-[14px] font-semibold">Recent activity</h2>
+            <p className="mt-1 text-[12px] text-muted">Latest human review decisions</p>
           </div>
           <Link to="/history" className="text-sm font-medium text-brand-600">View history</Link>
         </div>
-        <div className="divide-y divide-slate-100">
+        <div className="divide-y divide-[#eceee7]">
           {data.recentActivity.length === 0 ? (
             <p className="p-8 text-center text-sm text-muted">No evaluations have been submitted yet.</p>
           ) : data.recentActivity.map((activity) => (
-            <Link key={activity.id} to={`/responses/${activity.aiResponse.id}`} className="flex items-center gap-4 p-4 hover:bg-slate-50">
+            <Link key={activity.id} to={`/responses/${activity.aiResponse.id}`} className="flex items-center gap-4 px-5 py-4 transition-colors hover:bg-[#f8f9f5]">
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-medium">{activity.aiResponse.prompt}</p>
                 <p className="mt-1 truncate text-xs text-muted">{activity.feedback}</p>

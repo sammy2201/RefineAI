@@ -16,22 +16,22 @@ import type { AnalyticsOverview } from '../../types';
 import { ratingLabel } from '../../lib/format';
 import { Card } from '../ui';
 
-const colors = ['#2f8f52', '#5b8def', '#dc5548', '#d69a2d', '#d47a3a'];
+const colors = ['#718c63', '#7d9698', '#b87c70', '#b49b65', '#ad8667'];
 
 export function ReviewTrend({ data }: { data: AnalyticsOverview['reviewTrend'] }) {
   return (
-    <Card className="h-80 p-5">
+    <Card className="h-[330px] p-6">
       <div className="mb-5">
-        <h2 className="font-semibold text-ink">Reviews over time</h2>
-        <p className="text-xs text-muted">Completed human evaluations</p>
+        <h2 className="text-[14px] font-semibold text-ink">Reviews over time</h2>
+        <p className="mt-1 text-[12px] text-muted">Completed human evaluations</p>
       </div>
       <ResponsiveContainer width="100%" height="80%">
         <LineChart data={data}>
-          <CartesianGrid stroke="#edf0ed" vertical={false} />
-          <XAxis dataKey="date" tickLine={false} axisLine={false} tick={{ fontSize: 11 }} />
-          <YAxis allowDecimals={false} tickLine={false} axisLine={false} tick={{ fontSize: 11 }} />
-          <Tooltip />
-          <Line type="monotone" dataKey="count" stroke="#2f8f52" strokeWidth={2.5} dot={false} />
+          <CartesianGrid stroke="#e9ebe4" vertical={false} />
+          <XAxis dataKey="date" tickLine={false} axisLine={false} tick={{ fontSize: 10, fill: '#8a8f86' }} />
+          <YAxis allowDecimals={false} tickLine={false} axisLine={false} tick={{ fontSize: 10, fill: '#8a8f86' }} />
+          <Tooltip contentStyle={{ borderRadius: 10, borderColor: '#e2e4dc', boxShadow: 'none', fontSize: 12 }} />
+          <Line type="monotone" dataKey="count" stroke="#718c63" strokeWidth={2.25} dot={false} activeDot={{ r: 4, fill: '#5f7954' }} />
         </LineChart>
       </ResponsiveContainer>
     </Card>
@@ -41,17 +41,17 @@ export function ReviewTrend({ data }: { data: AnalyticsOverview['reviewTrend'] }
 export function DistributionChart({ data }: { data: AnalyticsOverview['categoryDistribution'] }) {
   const chartData = data.map((item) => ({ ...item, name: ratingLabel[item.rating] }));
   return (
-    <Card className="h-80 p-5">
+    <Card className="h-[330px] p-6">
       <div className="mb-2">
-        <h2 className="font-semibold text-ink">Evaluation mix</h2>
-        <p className="text-xs text-muted">All submitted human ratings</p>
+        <h2 className="text-[14px] font-semibold text-ink">Evaluation mix</h2>
+        <p className="mt-1 text-[12px] text-muted">All submitted human ratings</p>
       </div>
       <ResponsiveContainer width="100%" height="85%">
         <PieChart>
           <Pie data={chartData} dataKey="count" nameKey="name" innerRadius={58} outerRadius={86} paddingAngle={2}>
             {chartData.map((item, index) => <Cell key={item.rating} fill={colors[index % colors.length]} />)}
           </Pie>
-          <Tooltip />
+          <Tooltip contentStyle={{ borderRadius: 10, borderColor: '#e2e4dc', boxShadow: 'none', fontSize: 12 }} />
         </PieChart>
       </ResponsiveContainer>
     </Card>
@@ -60,18 +60,18 @@ export function DistributionChart({ data }: { data: AnalyticsOverview['categoryD
 
 export function ProblemChart({ data }: { data: Array<{ problem: string; count: number }> }) {
   return (
-    <Card className="h-80 p-5">
+    <Card className="h-[330px] p-6">
       <div className="mb-4">
-        <h2 className="font-semibold text-ink">Reported problems</h2>
-        <p className="text-xs text-muted">Non-approved evaluation categories</p>
+        <h2 className="text-[14px] font-semibold text-ink">Reported problems</h2>
+        <p className="mt-1 text-[12px] text-muted">Non-approved evaluation categories</p>
       </div>
       <ResponsiveContainer width="100%" height="80%">
         <BarChart data={data.map((item) => ({ ...item, name: ratingLabel[item.problem as keyof typeof ratingLabel] }))}>
-          <CartesianGrid stroke="#edf0ed" vertical={false} />
-          <XAxis dataKey="name" tickLine={false} axisLine={false} tick={{ fontSize: 10 }} />
-          <YAxis allowDecimals={false} tickLine={false} axisLine={false} />
-          <Tooltip />
-          <Bar dataKey="count" fill="#2f8f52" radius={[5, 5, 0, 0]} />
+          <CartesianGrid stroke="#e9ebe4" vertical={false} />
+          <XAxis dataKey="name" tickLine={false} axisLine={false} tick={{ fontSize: 10, fill: '#8a8f86' }} />
+          <YAxis allowDecimals={false} tickLine={false} axisLine={false} tick={{ fontSize: 10, fill: '#8a8f86' }} />
+          <Tooltip contentStyle={{ borderRadius: 10, borderColor: '#e2e4dc', boxShadow: 'none', fontSize: 12 }} />
+          <Bar dataKey="count" fill="#7a936d" radius={[4, 4, 0, 0]} />
         </BarChart>
       </ResponsiveContainer>
     </Card>
