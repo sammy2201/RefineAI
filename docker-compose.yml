@@ -23,7 +23,7 @@ services:
       NODE_ENV: production
       SERVER_PORT: 4000
       DATABASE_URL: postgresql://${POSTGRES_USER:-humanloop}:${POSTGRES_PASSWORD:-humanloop}@database:5432/${POSTGRES_DB:-humanloop}?schema=public
-      CLIENT_URL: http://localhost:8080
+      CLIENT_URL: http://localhost:4000
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4.1-mini}
     ports:
@@ -31,15 +31,6 @@ services:
     depends_on:
       database:
         condition: service_healthy
-
-  client:
-    build:
-      context: .
-      dockerfile: client/Dockerfile
-    ports:
-      - "8080:80"
-    depends_on:
-      - server
 
 volumes:
   humanloop-data:

@@ -39,9 +39,15 @@ server/                         Express + TypeScript
     services/                  OpenAI, response, revision, and analytics logic
     validators/                Zod request validation
   tests/                       API validation and behavior tests
+  public/                      Generated frontend assets (not committed)
+
+scripts/
+  copy-client.mjs              Packages client/dist into server/public
 ```
 
-The server follows a route → controller → service → Prisma flow. The frontend contains no OpenAI credentials and only calls same-origin `/api` endpoints in deployed builds.
+The server follows a route → controller → service → Prisma flow. Production builds copy the Vite output into `server/public`, allowing one Express process to serve both the frontend and the `/api` routes from the same origin. No separate frontend URL or Nginx deployment is required.
+
+Local development still runs Vite and Express separately for hot reload. The frontend contains no OpenAI credentials and uses same-origin `/api` endpoints in production.
 
 ## Data model
 
@@ -91,7 +97,7 @@ cp .env.example .env
 docker compose up --build
 ```
 
-The client is available at <http://localhost:8080>, the API at <http://localhost:4000>, and PostgreSQL at `localhost:5432`.
+The complete application is available from one URL: <http://localhost:4000>. The API is served from <http://localhost:4000/api>, and PostgreSQL is available at `localhost:5432`.
 
 Migrations run automatically before the server starts. To load the optional example records:
 
@@ -125,6 +131,28 @@ npm run dev
 - Client: <http://localhost:5173>
 - API: <http://localhost:4000/api>
 - Health check: <http://localhost:4000/api/health>
+
+## Build a single deployable server
+
+```bash
+npm install
+npm run db:generate --workspace server
+npm run build
+```
+
+`npm run build` compiles the backend, builds the React application, and copies `client/dist` to `server/public`. Deploy the `server/Dockerfile` as the only application service; it includes the frontend assets and serves them from the Express process.
+
+Required production environment variables:
+
+```text
+NODE_ENV=production
+DATABASE_URL=<PostgreSQL connection string>
+OPENAI_API_KEY=<server-only OpenAI key>
+OPENAI_MODEL=gpt-4.1-mini
+CLIENT_URL=<the one public application URL>
+```
+
+Expose the server's `SERVER_PORT` and attach it to a managed PostgreSQL database. The frontend is available at `/`, the SPA routes fall back to `index.html`, and the REST API remains under `/api`. This produces one public application URL rather than separate frontend and backend origins.
 
 ## REST API
 
@@ -161,7 +189,8 @@ npm run lint
 ## Production considerations
 
 - Provide `DATABASE_URL` and `OPENAI_API_KEY` through the deployment platform's secret store.
-- Restrict `CLIENT_URL` to the deployed frontend origin.
+- Set `CLIENT_URL` to the single deployed application origin.
+- Configure SPA fallback and `/api` routing in the Express deployment; both are handled by `server/src/app.ts`.
 - Run PostgreSQL backups and monitor migration status.
 - Place the API behind TLS and add authentication/authorization before exposing private response data.
 - Add rate limiting and per-user quotas for OpenAI generation in multi-tenant deployments.
