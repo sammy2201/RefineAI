@@ -8,7 +8,7 @@ async function main() {
 
   const examples = [
     {
-      prompt: 'What are the benefits of human-in-the-loop AI evaluation?',
+      prompt: 'What are the benefits of human-in-the-loop response evaluation?',
       generatedContent:
         'Human-in-the-loop evaluation combines automated scale with human judgment. Reviewers can identify factual errors, tone issues, missing context, and edge cases that automated metrics may miss. Their feedback supports safer iteration and measurable quality improvements.',
       rating: EvaluationRating.CORRECT,
@@ -25,7 +25,7 @@ async function main() {
         'A transaction groups multiple operations into one atomic unit of work. PostgreSQL guarantees that an explicit transaction either commits all of its changes or rolls them all back when aborted.',
     },
     {
-      prompt: 'Give three practical tips for reviewing AI-generated content.',
+      prompt: 'Give three practical tips for reviewing generated content.',
       generatedContent:
         'Check factual claims against reliable sources, verify that the response directly addresses the request, and look for missing context or potentially misleading wording.',
       rating: EvaluationRating.CORRECT,

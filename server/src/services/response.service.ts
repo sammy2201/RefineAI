@@ -1,10 +1,10 @@
 import { Prisma } from '@prisma/client';
 import { prisma } from '../db/prisma.js';
 import { AppError } from '../lib/errors.js';
-import { generateAIContent } from './openai.service.js';
+import { generateModelContent } from './model.service.js';
 
 export async function generateResponse(prompt: string) {
-  const generated = await generateAIContent(prompt);
+  const generated = await generateModelContent(prompt);
   return prisma.aIResponse.create({
     data: {
       prompt,

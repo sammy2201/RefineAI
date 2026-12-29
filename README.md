@@ -1,10 +1,10 @@
 # HumanLoop
 
-HumanLoop is a full-stack human-in-the-loop AI evaluation platform. It generates model responses through a server-side OpenAI integration, stores every original response, and lets reviewers classify quality, add feedback, and create immutable corrected revisions. Dashboard and analytics views are calculated from PostgreSQL records.
+HumanLoop is a full-stack human review platform. It generates model responses through a secure server-side integration, stores every original response, and lets reviewers classify quality, add feedback, and create immutable corrected revisions. Dashboard and analytics views are calculated from PostgreSQL records.
 
 ## Features
 
-- AI response generation using the OpenAI Responses API and `gpt-4.1-mini` by default
+- Secure response generation using the model Responses API and `gpt-4.1-mini` by default
 - Five human evaluation categories with written feedback
 - Permanent original outputs and append-only human correction revisions
 - Side-by-side difference view for original and corrected content
@@ -36,7 +36,7 @@ server/                         Express + TypeScript
     db/                        Shared Prisma client
     middleware/                Async, CORS, and structured error handling
     routes/                    REST route registration
-    services/                  OpenAI, response, revision, and analytics logic
+    services/                  Model provider, response, revision, and analytics logic
     validators/                Zod request validation
   tests/                       API validation and behavior tests
   public/                      Generated frontend assets (not committed)
@@ -47,7 +47,7 @@ scripts/
 
 The server follows a route → controller → service → Prisma flow. Production builds copy the Vite output into `server/public`, allowing one Express process to serve both the frontend and the `/api` routes from the same origin. No separate frontend URL or Nginx deployment is required.
 
-Local development still runs Vite and Express separately for hot reload. The frontend contains no OpenAI credentials and uses same-origin `/api` endpoints in production.
+Local development still runs Vite and Express separately for hot reload. The frontend contains no provider credentials and uses same-origin `/api` endpoints in production.
 
 ## Data model
 
@@ -62,7 +62,7 @@ Evaluations are intentionally append-only so review history is available. Submit
 - Node.js 22+ and npm 10+
 - Docker Desktop or Docker Engine with Compose, for the container workflow
 - A PostgreSQL 16+ instance for direct local development
-- An OpenAI API key with access to the configured model
+- A provider API key with access to the configured model
 
 ## Environment configuration
 
@@ -72,7 +72,7 @@ Copy the example file:
 cp .env.example .env
 ```
 
-Set `OPENAI_API_KEY` to generate responses. Never commit `.env` or expose the key through any `VITE_*` variable.
+Set `MODEL_API_KEY` to generate responses. Never commit `.env` or expose the key through any `VITE_*` variable.
 
 | Variable | Purpose | Default |
 | --- | --- | --- |
@@ -83,17 +83,17 @@ Set `OPENAI_API_KEY` to generate responses. Never commit `.env` or expose the ke
 | `DATABASE_URL` | Prisma connection URL | Local HumanLoop database URL |
 | `SERVER_PORT` | Express port | `4000` |
 | `CLIENT_URL` | CORS origin(s), comma-separated | `http://localhost:5173` |
-| `OPENAI_API_KEY` | Server-only OpenAI credential | Empty |
-| `OPENAI_MODEL` | Generation model | `gpt-4.1-mini` |
+| `MODEL_API_KEY` | Server-only model provider credential | Empty |
+| `MODEL_NAME` | Generation model | `gpt-4.1-mini` |
 | `VITE_API_URL` | Browser API base path | `/api` |
 
-Without an OpenAI key the application still runs, but generation returns a clear `503` configuration error.
+Without a provider key the application still runs, but generation returns a clear `503` configuration error.
 
 ## Run with Docker Compose
 
 ```bash
 cp .env.example .env
-# Add your OPENAI_API_KEY to .env
+# Add your MODEL_API_KEY to .env
 docker compose up --build
 ```
 
@@ -147,8 +147,8 @@ Required production environment variables:
 ```text
 NODE_ENV=production
 DATABASE_URL=<PostgreSQL connection string>
-OPENAI_API_KEY=<server-only OpenAI key>
-OPENAI_MODEL=gpt-4.1-mini
+MODEL_API_KEY=<server-only provider key>
+MODEL_NAME=gpt-4.1-mini
 CLIENT_URL=<the one public application URL>
 ```
 
@@ -158,7 +158,7 @@ Expose the server's `SERVER_PORT` and attach it to a managed PostgreSQL database
 
 | Method | Endpoint | Purpose |
 | --- | --- | --- |
-| `POST` | `/api/responses/generate` | Generate and persist an AI response |
+| `POST` | `/api/responses/generate` | Generate and persist a model response |
 | `GET` | `/api/responses` | Search, filter, sort, and paginate responses |
 | `GET` | `/api/responses/:id` | Get response, evaluations, and revisions |
 | `POST` | `/api/responses/:id/evaluate` | Create an evaluation and optional revision |
@@ -188,9 +188,9 @@ npm run lint
 
 ## Production considerations
 
-- Provide `DATABASE_URL` and `OPENAI_API_KEY` through the deployment platform's secret store.
+- Provide `DATABASE_URL` and `MODEL_API_KEY` through the deployment platform's secret store.
 - Set `CLIENT_URL` to the single deployed application origin.
 - Configure SPA fallback and `/api` routing in the Express deployment; both are handled by `server/src/app.ts`.
 - Run PostgreSQL backups and monitor migration status.
 - Place the API behind TLS and add authentication/authorization before exposing private response data.
-- Add rate limiting and per-user quotas for OpenAI generation in multi-tenant deployments.
+- Add rate limiting and per-user quotas for model generation in multi-tenant deployments.

@@ -25,7 +25,7 @@ describe('HumanLoop API', () => {
     expect(response.body.data).toEqual({ status: 'ok', service: 'humanloop-api' });
   });
 
-  it('validates generation input before calling the AI service', async () => {
+  it('validates generation input before calling the model service', async () => {
     const response = await request(app).post('/api/responses/generate').send({ prompt: ' ' });
 
     expect(response.status).toBe(400);
