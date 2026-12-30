@@ -1,5 +1,9 @@
-import 'dotenv/config';
+import { config } from 'dotenv';
+import { resolve } from 'node:path';
 import { z } from 'zod';
+
+config({ path: resolve(process.cwd(), '.env') });
+config({ path: resolve(process.cwd(), '../.env') });
 
 const schema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
@@ -16,3 +20,5 @@ const schema = z.object({
 export const env = schema.parse(process.env);
 export const modelApiKey = env.MODEL_API_KEY || env.OPENAI_API_KEY || '';
 export const modelName = env.MODEL_NAME || env.OPENAI_MODEL || 'gpt-4.1-mini';
+
+process.env.DATABASE_URL ??= env.DATABASE_URL;

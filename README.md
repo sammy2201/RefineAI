@@ -89,6 +89,8 @@ Set `MODEL_API_KEY` to generate responses. Never commit `.env` or expose the key
 
 Without a provider key the application still runs, but generation returns a clear `503` configuration error.
 
+Existing environments may continue using `OPENAI_API_KEY` and `OPENAI_MODEL`. These legacy values are forwarded by Docker Compose and are used only when `MODEL_API_KEY` or `MODEL_NAME` is not set.
+
 ## Run with Docker Compose
 
 ```bash

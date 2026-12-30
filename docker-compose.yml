@@ -25,7 +25,9 @@ services:
       DATABASE_URL: postgresql://${POSTGRES_USER:-humanloop}:${POSTGRES_PASSWORD:-humanloop}@database:5432/${POSTGRES_DB:-humanloop}?schema=public
       CLIENT_URL: http://localhost:4000
       MODEL_API_KEY: ${MODEL_API_KEY:-}
-      MODEL_NAME: ${MODEL_NAME:-gpt-4.1-mini}
+      MODEL_NAME: ${MODEL_NAME:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
     ports:
       - "4000:4000"
     depends_on:
