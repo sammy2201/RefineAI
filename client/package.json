@@ -1,5 +1,5 @@
 {
-  "name": "@humanloop/client",
+  "name": "@refine-ai/client",
   "private": true,
   "version": "1.0.0",
   "type": "module",

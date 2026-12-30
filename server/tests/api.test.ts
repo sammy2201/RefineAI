@@ -13,7 +13,7 @@ vi.mock('../src/services/response.service.js', () => services);
 
 import { app } from '../src/app.js';
 
-describe('HumanLoop API', () => {
+describe('Refine AI API', () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
@@ -22,7 +22,7 @@ describe('HumanLoop API', () => {
     const response = await request(app).get('/api/health');
 
     expect(response.status).toBe(200);
-    expect(response.body.data).toEqual({ status: 'ok', service: 'humanloop-api' });
+    expect(response.body.data).toEqual({ status: 'ok', service: 'refine-ai-api' });
   });
 
   it('validates generation input before calling the model service', async () => {

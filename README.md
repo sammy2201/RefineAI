@@ -1,6 +1,6 @@
-# HumanLoop
+# Refine AI
 
-HumanLoop is a full-stack human review platform. It generates model responses through a secure server-side integration, stores every original response, and lets reviewers classify quality, add feedback, and create immutable corrected revisions. Dashboard and analytics views are calculated from PostgreSQL records.
+Refine AI is a full-stack human review platform. It generates model responses through a secure server-side integration, stores every original response, and lets reviewers classify quality, add feedback, and create immutable corrected revisions. Dashboard and analytics views are calculated from PostgreSQL records.
 
 ## Features
 
@@ -76,11 +76,11 @@ Set `MODEL_API_KEY` to generate responses. Never commit `.env` or expose the key
 
 | Variable | Purpose | Default |
 | --- | --- | --- |
-| `POSTGRES_USER` | PostgreSQL username | `humanloop` |
+| `POSTGRES_USER` | PostgreSQL username | `refine-ai` |
 | `POSTGRES_PASSWORD` | PostgreSQL password | `change-me` |
-| `POSTGRES_DB` | Database name | `humanloop` |
+| `POSTGRES_DB` | Database name | `refine-ai` |
 | `POSTGRES_PORT` | Host PostgreSQL port | `5432` |
-| `DATABASE_URL` | Prisma connection URL | Local HumanLoop database URL |
+| `DATABASE_URL` | Prisma connection URL | Local Refine AI database URL |
 | `SERVER_PORT` | Express port | `4000` |
 | `CLIENT_URL` | CORS origin(s), comma-separated | `http://localhost:5173` |
 | `MODEL_API_KEY` | Server-only model provider credential | Empty |

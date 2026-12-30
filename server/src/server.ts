@@ -3,7 +3,7 @@ import { env } from './config/env.js';
 import { prisma } from './db/prisma.js';
 
 const server = app.listen(env.SERVER_PORT, () => {
-  console.log(`HumanLoop API listening on http://localhost:${env.SERVER_PORT}`);
+  console.log(`Refine AI API listening on http://localhost:${env.SERVER_PORT}`);
 });
 
 async function shutdown(signal: string) {

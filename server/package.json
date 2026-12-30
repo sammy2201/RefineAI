@@ -1,5 +1,5 @@
 {
-  "name": "@humanloop/server",
+  "name": "@refine-ai/server",
   "private": true,
   "type": "module",
   "version": "1.0.0",

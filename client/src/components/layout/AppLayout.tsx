@@ -24,7 +24,7 @@ export function AppLayout() {
             <span className="grid h-7 w-7 place-items-center rounded-[7px] bg-[#33382f] text-[11px] font-semibold text-white">
               H
             </span>
-            HumanLoop
+            Refine AI
           </Link>
           <button className="lg:hidden" onClick={() => setOpen(false)} aria-label="Close navigation">
             <X className="h-5 w-5" />

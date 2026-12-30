@@ -1,5 +1,5 @@
 {
-  "name": "humanloop",
+  "name": "refine-ai",
   "private": true,
   "workspaces": ["client", "server"],
   "scripts": {

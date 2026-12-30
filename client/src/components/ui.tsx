@@ -37,7 +37,7 @@ export function PageHeader({
   return (
     <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
       <div>
-        <p className="eyebrow">HumanLoop</p>
+        <p className="eyebrow">Refine AI</p>
         <h1 className="mt-2 text-[28px] font-semibold tracking-[-.035em] text-ink sm:text-[34px]">{title}</h1>
         <p className="mt-2 max-w-2xl text-[13px] leading-6 text-muted">{description}</p>
       </div>

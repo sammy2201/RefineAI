@@ -23,7 +23,7 @@ app.use(express.json({ limit: '1mb' }));
 app.use(morgan(env.LOG_LEVEL));
 
 app.get('/api/health', (_request, response) => {
-  response.json({ data: { status: 'ok', service: 'humanloop-api' } });
+  response.json({ data: { status: 'ok', service: 'refine-ai-api' } });
 });
 app.use('/api/responses', responseRouter);
 app.use('/api/analytics', analyticsRouter);
